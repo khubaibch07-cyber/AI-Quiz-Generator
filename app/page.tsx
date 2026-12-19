@@ -94,7 +94,7 @@ export default function Home() {
                 </article>
               ))}
             </div>
-            {!submitted ? <button disabled={answers.length !== 5 || answers.some(a => a === undefined)} onClick={() => setSubmitted(true)} className="mt-7 w-full rounded-2xl bg-violet-500 px-6 py-4 font-bold text-white shadow-lg shadow-violet-500/20 transition hover:bg-violet-400 disabled:cursor-not-allowed disabled:opacity-40">Check my answers</button> : (
+            {!submitted ? <button disabled={Array.from({ length: 5 }, (_, i) => answers[i] === undefined).some(Boolean)} onClick={() => setSubmitted(true)} className="mt-7 w-full rounded-2xl bg-violet-500 px-6 py-4 font-bold text-white shadow-lg shadow-violet-500/20 transition hover:bg-violet-400 disabled:cursor-not-allowed disabled:opacity-40">Check my answers</button> : (
               <div className="mt-7 rounded-3xl border border-violet-400/20 bg-violet-400/10 p-7 text-center">
                 <p className="text-xs font-bold uppercase tracking-[.2em] text-violet-200">YOUR FINAL SCORE</p>
                 <div className="my-3 text-6xl font-black">{score}<span className="text-3xl text-slate-500">/5</span></div>
